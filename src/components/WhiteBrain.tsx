@@ -21,13 +21,13 @@ function WhiteBrainMesh({
       core: new THREE.LineBasicMaterial({
         color,
         transparent: true,
-        opacity: backdrop ? 0.55 : 0.72,
+        opacity: backdrop ? 0.75 : 0.72,
         depthWrite: false,
       }),
       glow: new THREE.LineBasicMaterial({
         color,
         transparent: true,
-        opacity: backdrop ? 0.2 : 0.18,
+        opacity: backdrop ? 0.35 : 0.18,
         depthWrite: false,
       }),
     }),
@@ -41,9 +41,9 @@ function WhiteBrainMesh({
     };
   }, [materials]);
 
-  /* ~25% quieter than prior backdrop so it stays atmospheric. */
+  /* Slightly boosted scale and brightness so wireframe is crisp and visible */
   return (
-    <group scale={backdrop ? 0.58 : 1.15} rotation={[0, Math.PI * 0.5, 0]}>
+    <group scale={backdrop ? 0.68 : 1.15} rotation={[0, Math.PI * 0.5, 0]}>
       <group rotation={[-Math.PI * 0.42, 0, 0]}>
         <lineSegments geometry={geometry} material={materials.glow} scale={1.03} />
         <lineSegments geometry={geometry} material={materials.core} />

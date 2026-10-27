@@ -804,20 +804,20 @@ a:hover {
 .hero-brain {
   position: absolute;
   z-index: 0;
-  left: 32%;
+  left: 32.5%;
   top: 50%;
-  width: clamp(15rem, 38vw, 38rem);
-  height: clamp(15rem, 38vw, 38rem);
+  width: clamp(17rem, 42vw, 42rem);
+  height: clamp(17rem, 42vw, 42rem);
   transform: translate(-50%, -42%);
   pointer-events: auto;
-  filter: drop-shadow(0 0 32px rgba(255, 255, 255, 0.12));
+  filter: drop-shadow(0 0 38px rgba(255, 255, 255, 0.22)) drop-shadow(0 0 12px rgba(255, 255, 255, 0.12));
   /* Fade the outer edges so the wireframe never shows a hard canvas cut. */
   -webkit-mask-image: radial-gradient(
     circle at center,
-    #000 52%,
-    transparent 74%
+    #000 60%,
+    transparent 80%
   );
-  mask-image: radial-gradient(circle at center, #000 52%, transparent 74%);
+  mask-image: radial-gradient(circle at center, #000 60%, transparent 80%);
   animation: brain-fade 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
 }
 
@@ -2465,11 +2465,11 @@ a:hover {
     z-index: 0;
     left: 50%;
     top: 50%;
-    width: clamp(16rem, 78vw, 24rem);
-    height: clamp(16rem, 78vw, 24rem);
+    width: clamp(18rem, 84vw, 28rem);
+    height: clamp(18rem, 84vw, 28rem);
     margin: 0;
     transform: translate(-50%, -50%);
-    opacity: 0.55;
+    opacity: 0.75;
   }
 
   /* Theo's portrait renders inside the copy column (see Hero.tsx), under the
@@ -2542,12 +2542,11 @@ a:hover {
   text-shadow: none;
 }
 
-/* The dark wireframe brain fights the near-black name on the light theme, so
-   fade it to a faint watermark and drop the (invisible) white glow. */
+/* In light mode: make wireframe brain distinctly black and clearly visible. */
 [data-theme="light"] .hero-brain {
   animation: none;
-  opacity: 0.22;
-  filter: none;
+  opacity: 0.58;
+  filter: drop-shadow(0 0 16px rgba(0, 0, 0, 0.12));
 }
 
 [data-theme="light"] .skill-pill {
