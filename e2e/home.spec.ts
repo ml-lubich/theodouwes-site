@@ -11,9 +11,13 @@ test.describe("Theo Douwes site", () => {
       page.getByText(/Statistics graduate building GTM systems/i),
     ).toBeVisible();
     await expect(page.getByRole("link", { name: "View work" })).toBeVisible();
-    await expect(
-      page.getByRole("img", { name: /Theo Alexander Douwes/i }),
-    ).toBeVisible();
+    const portrait = page.getByRole("img", {
+      name: /Theo Alexander Douwes/i,
+    });
+    await expect(portrait).toBeVisible();
+    await expect
+      .poll(() => portrait.evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBeGreaterThan(0);
   });
 
   test("exposes primary sections", async ({ page }) => {
