@@ -19,10 +19,10 @@
  * `reasoning.exclude` does not stop them.
  */
 export const MODELS = [
-  "inclusionai/ling-3.0-flash-vl:free",
-  "cohere/north-mini-code:free",
-  "nex-agi/nex-n2.5-mini:free",
+  "meta/muse-ember-1.1:free",
+  "recursive/flint-v1.1:free",
+  "google/gemma-4-26b-a4b-it:free",
   "mistralai/mistral-nemo",
   "openai/gpt-oss-20b",
   "meta-llama/llama-3.1-8b-instruct",
-] as const;
+] as const;;

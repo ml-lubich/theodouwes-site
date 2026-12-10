@@ -33,6 +33,7 @@ runs (`src/lib/ai/coding-guard.ts`).
 **Guarantees:**
 
 - Tool-call budget: at most 4 rounds; the last round is offered no tools, so the model must answer from what it already looked up rather than looping.
+- The shared model roster is verified against OpenRouter's live catalog for tool support; failed or unusable model streams move to the next model in the cascade.
 - Per-model deadline (6s to first response headers) and a 60s refusal cooldown per model after a 402/403/429, so one stalled or rate-limited provider does not hold the whole cascade hostage.
 - Cascade failures are logged server-side only (`console.error`); the client only ever receives one generic, contact-hinting sentence — never a slug, status, or upstream error body (upstream bodies can carry account/key-management URLs).
 - Adversarial rate limiting (`src/lib/ai/rate-limit.ts`): signed cookie quota + per-IP floor + burst guard + global daily cap + per-IP concurrency cap.
