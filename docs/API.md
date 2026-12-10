@@ -3,7 +3,7 @@
 ## `POST /api/chat` — TheoAI
 
 Server-Sent Events endpoint backing the TheoAI chat panel. Streams an
-agentic loop over the OpenRouter free-tier-first model cascade
+agentic loop over the OpenRouter zero-cost model cascade
 (`src/lib/ai/models.ts`, kept identical to the reference chat's cascade),
 with tools resolved by `src/lib/ai/profile-tools.ts` against `profile`/
 `skills` only — never invented facts.
@@ -33,7 +33,7 @@ runs (`src/lib/ai/coding-guard.ts`).
 **Guarantees:**
 
 - Tool-call budget: at most 4 rounds; the last round is offered no tools, so the model must answer from what it already looked up rather than looping.
-- The shared model roster is verified against OpenRouter's live catalog for tool support; failed or unusable model streams move to the next model in the cascade.
+- The shared model roster is verified against OpenRouter's live catalog for tool support and zero input/output pricing; failed or unusable model streams move to the next free model in the cascade.
 - Per-model deadline (6s to first response headers) and a 60s refusal cooldown per model after a 402/403/429, so one stalled or rate-limited provider does not hold the whole cascade hostage.
 - Cascade failures are logged server-side only (`console.error`); the client only ever receives one generic, contact-hinting sentence — never a slug, status, or upstream error body (upstream bodies can carry account/key-management URLs).
 - Adversarial rate limiting (`src/lib/ai/rate-limit.ts`): signed cookie quota + per-IP floor + burst guard + global daily cap + per-IP concurrency cap.

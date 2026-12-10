@@ -37,7 +37,7 @@ TheoAI panel (client) → POST /api/chat (SSE)
   TheoAIMermaid (mermaid), TheoAIContactCard
 ```
 
-Same free-tier-first OpenRouter cascade, tool-call budget (last round asked
+Same zero-cost-only OpenRouter cascade, tool-call budget (last round asked
 with no tools so the model must answer), per-model deadline and refusal
 cooldown, and adversarial rate limiting as the reference chat implementations
 this was ported from (`~/dev/portfolio`'s MLBot, `~/dev/ashveer-site`'s

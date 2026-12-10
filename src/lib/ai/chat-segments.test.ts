@@ -107,11 +107,10 @@ describe("splitChatSegments", () => {
 });
 
 describe("model roster", () => {
-  test("leads with free models and keeps a paid backstop behind them", async () => {
+  test("uses only free models", async () => {
     const { MODELS } = await import("./models");
     expect(MODELS.length).toBeGreaterThanOrEqual(2);
-    expect(MODELS[0].endsWith(":free")).toBe(true);
-    expect(MODELS.some((m) => !m.endsWith(":free"))).toBe(true);
+    expect(MODELS.every((model) => model.endsWith(":free") || model === "openrouter/free")).toBe(true);
   });
 
   test("keeps more than one lab in the roster so one outage is not the whole cascade", async () => {
